@@ -1,0 +1,12 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fill, { variables, template } from '../index.js';
+test('basic + nested', () => assert.equal(fill('Hi {{user.name}}, {{ q }}', { user: { name: 'Ana' }, q: 'ok' }), 'Hi Ana, ok'));
+test('default', () => assert.equal(fill('{{tone | friendly}}', {}), 'friendly'));
+test('strict throws', () => assert.throws(() => fill('{{x}}', {}), /missing variable "x"/));
+test('lenient', () => assert.equal(fill('a{{x}}b', {}, { strict: false }), 'ab'));
+test('if/else', () => { const t = '{{#if pro}}P{{else}}F{{/if}}'; assert.equal(fill(t, { pro: true }), 'P'); assert.equal(fill(t, { pro: false }), 'F'); });
+test('not', () => assert.equal(fill('{{#if !x}}none{{/if}}', { x: [] }), 'none'));
+test('each', () => assert.equal(fill('{{#each docs}}- {{@index}}. {{this}}\n{{/each}}', { docs: ['a', 'b'] }), '- 1. a\n- 2. b\n'));
+test('each objects', () => assert.equal(fill('{{#each u}}{{name}};{{/each}}', { u: [{ name: 'a' }, { name: 'b' }] }), 'a;b;'));
+test('object value json', () => assert.equal(fill('{{o}}', { o: { a: 1 } }), '{"a":1}'));
+test('variables', () => assert.deepEqual(variables('{{a}} {{#if b}}{{c.d}}{{/if}}'), ['a', 'b', 'c.d']));
+test('template', () => assert.equal(template('Hi {{n}}')({ n: 'x' }), 'Hi x'));

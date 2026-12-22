@@ -1,0 +1,18 @@
+{
+  "name": "prompt-fill",
+  "version": "1.0.0",
+  "description": "Tiny prompt templates for LLM apps: variables, defaults, if/else and each loops. Throws on missing variables.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/t.test.js" },
+  "keywords": ["prompt","template","llm","openai","claude","mustache","handlebars","ai"],
+  "author": "Ahmad Hassan Khan",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/mrahmadhassankhan/prompt-fill.git" },
+  "homepage": "https://github.com/mrahmadhassankhan/prompt-fill#readme",
+  "bugs": { "url": "https://github.com/mrahmadhassankhan/prompt-fill/issues" },
+  "engines": { "node": ">=18" }
+}
